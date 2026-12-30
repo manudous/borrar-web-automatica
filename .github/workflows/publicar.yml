@@ -1,0 +1,24 @@
+name: Publicar la web
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v7
+
+      - name: Instalar Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Instalar las dependencias
+        run: npm ci
+
+      - name: Crear el bundle
+        run: npm run build
