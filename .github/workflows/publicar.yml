@@ -5,9 +5,17 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
 jobs:
   publicar:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacion.outputs.page_url }}
     steps:
       - name: Descargar el código
         uses: actions/checkout@v7
@@ -22,3 +30,12 @@ jobs:
 
       - name: Crear el bundle
         run: npm run build
+
+      - name: Subir el bundle
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+      - name: Publicar
+        id: publicacion
+        uses: actions/deploy-pages@v5
