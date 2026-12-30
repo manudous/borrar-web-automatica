@@ -18,7 +18,7 @@ export const ListComponent: React.FC<Props> = (props) => {
   return (
     <div className={cx(classes.root, className)}>
       <Typography className={classes.title} variant="h2">
-        Organización: {organization}
+        Versión 2 · Organización: {organization}
       </Typography>
       {error ? (
         <Alert severity="warning">{error}</Alert>
